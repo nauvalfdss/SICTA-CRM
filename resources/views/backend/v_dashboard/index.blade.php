@@ -9,11 +9,8 @@
        $filteredStats (nullable), $filteredUser (nullable),
        $chartPerUser (collection), $chartGlobalDonut (array)
 ════════════════════════════════════════════════════════════════ --}}
-
 <div class="row">
     <div class="col-12">
-
-        {{-- ── Header ───────────────────────────────────────────── --}}
         <div class="d-flex align-items-center justify-content-between mb-3">
             <div>
                 <h5 class="mb-0 fw-bold">
@@ -27,18 +24,12 @@
                 {{ now()->isoFormat('dddd, D MMMM Y') }}
             </span>
         </div>
-
-        {{-- ── Flash Messages ───────────────────────────────────── --}}
         @if (session('success'))
             <div class="alert alert-success alert-dismissible fade show" role="alert">
                 <i class="bi bi-check-circle me-2"></i>{{ session('success') }}
                 <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
             </div>
         @endif
-
-        {{-- ═══════════════════════════════════════════════════════
-             SECTION 1 — Form Filter
-        ════════════════════════════════════════════════════════════ --}}
         <div class="card shadow-sm mb-4">
             <div class="card-header bg-white border-bottom py-3">
                 <h6 class="mb-0 fw-semibold">
@@ -48,8 +39,6 @@
             <div class="card-body">
                 <form action="{{ route('backend.dashboard') }}" method="GET">
                     <div class="row g-3 align-items-end">
-
-                        {{-- Filter: Pilih Admin/User --}}
                         <div class="col-md-4">
                             <label class="form-label small fw-semibold text-muted">Admin</label>
                             <select name="user_id" class="form-select form-select-sm">
@@ -62,15 +51,11 @@
                                 @endforeach
                             </select>
                         </div>
-
-                        {{-- Filter: Bulan --}}
                         <div class="col-md-3">
                             <label class="form-label small fw-semibold text-muted">Bulan</label>
                             <input type="month" name="bulan" class="form-control form-control-sm"
                                 value="{{ $selectedBulan }}">
                         </div>
-
-                        {{-- Tombol --}}
                         <div class="col-md-auto d-flex gap-2">
                             <button type="submit" class="btn btn-primary btn-sm px-3">
                                 <i class="bi bi-search me-1"></i>Tampilkan
@@ -79,17 +64,10 @@
                                 <i class="bi bi-arrow-counterclockwise me-1"></i>Reset
                             </a>
                         </div>
-
                     </div>
                 </form>
             </div>
         </div>
-
-        {{-- ═══════════════════════════════════════════════════════
-             SECTION 2 — Statistik Global (atau filtered user)
-        ════════════════════════════════════════════════════════════ --}}
-
-        {{-- Judul bagian --}}
         <div class="d-flex align-items-center mb-2">
             <span class="badge bg-secondary me-2">&nbsp;</span>
             <h6 class="mb-0 fw-semibold text-secondary">
@@ -106,15 +84,10 @@
                 @endif
             </h6>
         </div>
-
-        {{-- Pilih sumber data yang ditampilkan di kartu ringkasan --}}
         @php
             $stats = $filteredStats ?? $globalStats;
         @endphp
-
         <div class="row g-3 mb-4">
-
-            {{-- Total Leads --}}
             <div class="col-6 col-sm-3">
                 <div class="card h-100 border-0 shadow-sm text-center py-3">
                     <div class="card-body p-2">
@@ -125,8 +98,6 @@
                     </div>
                 </div>
             </div>
-
-            {{-- Sudah --}}
             <div class="col-6 col-sm-3">
                 <div class="card h-100 border-0 shadow-sm text-center py-3" style="border-left: 4px solid #198754 !important;">
                     <div class="card-body p-2">
@@ -140,8 +111,6 @@
                     </div>
                 </div>
             </div>
-
-            {{-- Follow Up --}}
             <div class="col-6 col-sm-3">
                 <div class="card h-100 border-0 shadow-sm text-center py-3" style="border-left: 4px solid #fd7e14 !important;">
                     <div class="card-body p-2">
@@ -155,8 +124,6 @@
                     </div>
                 </div>
             </div>
-
-            {{-- Tidak --}}
             <div class="col-6 col-sm-3">
                 <div class="card h-100 border-0 shadow-sm text-center py-3" style="border-left: 4px solid #dc3545 !important;">
                     <div class="card-body p-2">
@@ -170,15 +137,8 @@
                     </div>
                 </div>
             </div>
-
         </div>
-
-        {{-- ═══════════════════════════════════════════════════════
-             SECTION 3 — Grafik
-        ════════════════════════════════════════════════════════════ --}}
         <div class="row g-4 mb-4">
-
-            {{-- Grafik: Donut distribusi status global --}}
             <div class="col-md-4">
                 <div class="card shadow-sm h-100">
                     <div class="card-header bg-white py-3">
@@ -190,7 +150,6 @@
                         </h6>
                     </div>
                     <div class="card-body d-flex flex-column align-items-center justify-content-center">
-                        {{-- Legend manual di atas --}}
                         <div class="d-flex gap-3 mb-3 flex-wrap justify-content-center">
                             <span class="d-flex align-items-center gap-1 small">
                                 <span style="width:12px;height:12px;border-radius:2px;background:#198754;display:inline-block;"></span>
@@ -215,8 +174,6 @@
                     </div>
                 </div>
             </div>
-
-            {{-- Grafik: Grouped Bar per user --}}
             <div class="col-md-8">
                 <div class="card shadow-sm h-100">
                     <div class="card-header bg-white py-3">
@@ -228,7 +185,6 @@
                         </h6>
                     </div>
                     <div class="card-body">
-                        {{-- Legend grouped bar --}}
                         <div class="d-flex gap-3 mb-3 flex-wrap">
                             <span class="d-flex align-items-center gap-1 small">
                                 <span style="width:12px;height:12px;border-radius:2px;background:#198754;display:inline-block;"></span>
@@ -255,10 +211,6 @@
             </div>
 
         </div>
-
-        {{-- ═══════════════════════════════════════════════════════
-             SECTION 4 — Tabel Ringkasan Per Admin
-        ════════════════════════════════════════════════════════════ --}}
         <div class="card shadow-sm mb-4">
             <div class="card-header bg-white py-3 d-flex align-items-center justify-content-between">
                 <h6 class="mb-0 fw-semibold">
@@ -325,8 +277,6 @@
                                 </tr>
                             @endforelse
                         </tbody>
-
-                        {{-- Baris Total Keseluruhan --}}
                         @if ($perUserStats->count() > 0)
                             <tfoot class="table-secondary fw-bold">
                                 <tr>
@@ -343,19 +293,14 @@
                 </div>
             </div>
         </div>
-
-    </div>{{-- /col-12 --}}
-</div>{{-- /row --}}
+    </div>
+</div>
 @endsection
-
 @push('scripts')
-{{-- ── Chart.js ─────────────────────────────────────────────────── --}}
 <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.js"></script>
 <script>
 (function () {
     'use strict';
-
-    // ── Data dari Blade (PHP → JS) ──────────────────────────────────
     const donutData = @json($chartGlobalDonut);
     const perUser   = @json($chartPerUser);
 
@@ -363,15 +308,11 @@
     const dataSudah     = perUser.map(r => r.sudah);
     const dataFollowUp  = perUser.map(r => r.follow_up);
     const dataTidak     = perUser.map(r => r.tidak);
-
-    // ── Warna tetap (tidak bergantung CSS var) ──────────────────────
     const COLOR = {
         sudah   : '#198754',
         followUp: '#fd7e14',
         tidak   : '#dc3545',
     };
-
-    // ── 1. Donut chart — distribusi status global ───────────────────
     const ctxDonut = document.getElementById('chartDonut');
     if (ctxDonut) {
         new Chart(ctxDonut, {
@@ -390,7 +331,7 @@
                 maintainAspectRatio: false,
                 cutout             : '65%',
                 plugins: {
-                    legend: { display: false },   // legend manual di blade
+                    legend: { display: false },   
                     tooltip: {
                         callbacks: {
                             label: (ctx) => ` ${ctx.label}: ${ctx.parsed} leads`,
@@ -400,8 +341,6 @@
             },
         });
     }
-
-    // ── 2. Grouped Bar chart — per user per status ──────────────────
     const ctxBar = document.getElementById('chartGroupedBar');
     if (ctxBar) {
         new Chart(ctxBar, {
@@ -433,7 +372,7 @@
                 responsive         : true,
                 maintainAspectRatio: false,
                 plugins: {
-                    legend: { display: false },   // legend manual di blade
+                    legend: { display: false },   
                     tooltip: {
                         callbacks: {
                             label: (ctx) => ` ${ctx.dataset.label}: ${ctx.parsed.y}`,
@@ -460,7 +399,6 @@
             },
         });
     }
-
 })();
 </script>
 @endpush

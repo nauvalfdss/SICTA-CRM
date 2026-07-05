@@ -1,36 +1,37 @@
 <!DOCTYPE html>
-  <html lang="en">
-    <head>
-      <meta charset="UTF-8">
-      <meta name="viewport" content="width=device-width, initial-scale=1.0">
-      <title>CRM-Admin</title>
-      <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
-      <link href="{{ asset('backend/css/stylelogin.css') }}" rel="stylesheet">
-    </head>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CRM-Admin</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link href="{{ asset('backend/css/stylelogin.css') }}" rel="stylesheet">
+  </head>
 <body>
+
 <div class="left-panel">
   <div class="logo">
     <div class="logo-icon">V</div>
     <span class="logo-name">CRM-Admin</span>
-    <span class="logo-badge">Workspace Intelligence</span>
+    <span class="logo-badge">Kecerdasan Ruang Kerja</span>
   </div>
 
   <div class="left-content">
-    <h1>Command your operations from one modern control center.</h1>
-    <p>Track growth, team activity, and operational risk with a dashboard built for fast decisions.</p>
+    <h1>Kendalikan operasional Anda dari satu pusat kontrol modern.</h1>
+    <p>Pantau pertumbuhan, aktivitas tim, dan risiko operasional dengan dasbor yang dirancang untuk pengambilan keputusan cepat.</p>
 
     <div class="features">
       <div class="feature">
         <div class="feature-icon">📈</div>
-        Real-time business insights
+        Wawasan bisnis secara real-time
       </div>
       <div class="feature">
         <div class="feature-icon">🛡️</div>
-        Enterprise-grade account protection
+        Perlindungan akun tingkat enterprise
       </div>
       <div class="feature">
         <div class="feature-icon">⚡</div>
-        Fast collaboration workflows
+        Alur kolaborasi yang cepat
       </div>
     </div>
   </div>
@@ -41,8 +42,8 @@
 
 <div class="right-side">
   <div class="card">
-    <h2>Welcome back</h2>
-    <p class="card-subtitle">Sign in to continue to your workspace.</p>
+    <h2>Selamat datang kembali</h2>
+    <p class="card-subtitle">Masuk untuk melanjutkan ke ruang kerja Anda.</p>
 
     @if(session()->has('error'))
         <div class="alert alert-danger">
@@ -53,13 +54,13 @@
     <form action="{{ route('backend.login') }}" method="POST">
         @csrf
         <div class="form-group">
-            <label>Email address</label>
+            <label>Alamat Email</label>
             <input 
                 type="email" 
                 name="email"
                 value="{{ old('email') }}"
                 class="@error('email') is-invalid @enderror"
-                placeholder="name@example.com"
+                placeholder="nama@contoh.com"
             >
             @error('email')
                 <span class="invalid-feedback" style="color:red;">
@@ -70,7 +71,7 @@
 
         <div class="form-group">
             <div class="form-label-row">
-                <label>Password</label>
+                <label>Kata Sandi</label>
             </div>
             <div class="password-wrap">
                 <input 
@@ -78,7 +79,7 @@
                     name="password"
                     id="password"
                     class="@error('password') is-invalid @enderror"
-                    placeholder="Enter your password">
+                    placeholder="Masukkan kata sandi Anda">
                 <button type="button" class="eye-btn" onclick="togglePwd()">
                 </button>
             </div>
@@ -89,14 +90,13 @@
             @enderror
         </div>
 
-        <button type="submit" class="btn-primary">Sign In</button>
+        <button type="submit" class="btn-primary">Masuk</button>
     </form>
-</div>
+  </div>
 
   <div class="footer">
-    © 2026 <strong>FlexAdmin</strong>. All Rights Reserved.<br>
-    <a href="#">Privacy</a> · <a href="#">Terms</a> · <a href="#">Help</a><br>
-    Designed by <a href="#">BootstrapMade</a>
+    © 2026 <strong>Vals</strong>. Seluruh Hak Cipta Dilindungi.<br>
+    <a href="#">Privasi</a> · <a href="#">Ketentuan</a> · <a href="#">Bantuan</a><br>
   </div>
 </div>
 

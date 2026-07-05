@@ -76,7 +76,7 @@
                     <a href="{{ route('backend.detail.index') }}" class="nav-item nav-link {{ request()->routeIs('backend.detail.*') ? 'active' : '' }}"><i class="fa fa-chart-bar me-2"></i>Detail Hasil Blasting</a>
                     <a href="{{ route('backend.blasting.index') }}" class="nav-item nav-link {{ request()->routeIs('backend.blasting.*') ? 'active' : '' }}"><i class="fa fa-chart-bar me-2"></i>Laporan Blasting</a>
                     <a href="{{ route('backend.baak.index') }}" class="nav-item nav-link {{ request()->routeIs('backend.baak.*') ? 'active' : '' }}"><i class="fa fa-chart-bar me-2"></i>Data Diterima dari BAAK</a>
-                    <div class="nav-item dropdown">
+                    {{-- <div class="nav-item dropdown">
                         <a href="#" class="nav-link dropdown-toggle" data-bs-toggle="dropdown"><i class="far fa-file-alt me-2"></i>Laporan</a>
                         <div class="dropdown-menu bg-transparent border-0">
                             <a href="signin.html" class="dropdown-item">Laporan</a>
@@ -84,7 +84,7 @@
                             <a href="404.html" class="dropdown-item">Laporan</a>
                             <a href="blank.html" class="dropdown-item">Laporan</a>
                         </div>
-                    </div>
+                    </div> --}}
                 </div>
             </nav>
         </div>

@@ -5,7 +5,6 @@
         <div class="table-responsive bg-white rounded h-100 p-4">
             <h3 class="mb-4">{{ $judul }}</h3>
 
-            {{-- ALERT NOTIFIKASI --}}
             @if(session('success'))
                 <div class="alert alert-success alert-dismissible fade show" role="alert">
                     <i class="fas fa-check-circle me-2"></i> {{ session('success') }}
@@ -21,21 +20,19 @@
             @endif
 
             <div class="d-flex flex-wrap gap-2 mb-4">
-                {{-- CREATE --}}
                 <a href="{{ route('backend.leads.create') }}">
                     <button type="button" class="btn btn-success shadow-sm">
                         <i class="fas fa-plus"></i> Create
                     </button>
                 </a>
 
-                {{-- EXPORT --}}
-                <a href="{{ route('backend.leads.export') }}">
-                    <button type="button" class="btn btn-outline-success shadow-sm">
-                        <i class="fas fa-file-excel"></i> Export Excel
-                    </button>
-                </a>
+                {{-- Hapus button di dalam a, jadikan a sebagai button --}}
+<a href="{{ route('backend.leads.export') }}" 
+   id="btnExport" 
+   class="btn btn-outline-success shadow-sm">
+    <i class="fas fa-file-excel"></i> Export Excel
+</a>
 
-                {{-- IMPORT BUTTON --}}
                 <button type="button" class="btn btn-outline-primary shadow-sm" data-bs-toggle="modal" data-bs-target="#importModal">
                     <i class="fas fa-file-import"></i> Import Excel
                 </button>
@@ -130,11 +127,25 @@
 </div>
 
 <script>
+    // Script loading untuk Import
     document.getElementById('importForm').addEventListener('submit', function() {
         let btn = document.getElementById('btnSubmitImport');
         btn.disabled = true;
         btn.innerHTML = '<i class="fas fa-spinner fa-spin me-1"></i> Memproses Ribuan Data...';
     });
+
+    document.getElementById('btnExport').addEventListener('click', function(e) {
+    let linkElement = this;
+    let originalHtml = linkElement.innerHTML;
+
+    linkElement.classList.add('disabled');
+    linkElement.innerHTML = '<i class="fas fa-circle-notch fa-spin me-1"></i> Downloading...';
+
+    setTimeout(function() {
+        linkElement.classList.remove('disabled');
+        linkElement.innerHTML = originalHtml;
+    }, 5000);
+});
 </script>
 
 @endsection

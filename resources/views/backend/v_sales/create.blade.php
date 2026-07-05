@@ -11,7 +11,7 @@
                 <div class="row">
                     <div class="col-md-6">
                         <div class="mb-3">
-                            <label class="form-label">Bulan</label>
+                            <label class="form-label">Periode</label>
                             <input type="text" name="bulan"
                                 value="{{ old('bulan') }}"
                                 maxlength="15"

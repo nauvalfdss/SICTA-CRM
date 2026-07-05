@@ -1,5 +1,4 @@
 @extends('backend.v_layouts.app')
-
 @section('content')
 <div class="row">
     <div class="col-12">
@@ -19,15 +18,12 @@
                         <div class="invalid-feedback">{{ $message }}</div>
                         @enderror
                     </div>
-
                      <div class="col-6">
                         <label class="form-label">Sumber</label>
                         <select name="sumber"
                             class="form-select bg-white @error('sumber') is-invalid @enderror"
                             required>
-
                             <option value="">-- Pilih Sumber --</option>
-
                             @foreach ($sumber as $su)
                                 <option value="{{ $su }}" {{ old('sumber') == $su ? 'selected' : '' }}>
                                     {{ ucfirst($su) }}
@@ -38,7 +34,6 @@
                         <div class="invalid-feedback">{{ $message }}</div>
                         @enderror
                     </div>
-
                     <div class="col-6">
                         <label class="form-label">Nomor Telpon Camaba</label>
                         <input type="text"
@@ -53,7 +48,6 @@
                         <div class="invalid-feedback">{{ $message }}</div>
                         @enderror
                     </div>
-
                     <div class="col-6">
                         <label class="form-label">Follow Up</label>
                         <input type="text"
@@ -64,15 +58,12 @@
                         <div class="invalid-feedback">{{ $message }}</div>
                         @enderror
                     </div>
-
                     <div class="col-6">
                         <label class="form-label">Informasi</label>
                         <select name="informasi"
                             class="form-select bg-white @error('informasi') is-invalid @enderror"
                             required>
-
                             <option value="">-- Pilih Informasi --</option>
-
                             @foreach ($informasi as $info)
                                 <option value="{{ $info }}" {{ old('informasi') == $info ? 'selected' : '' }}>
                                     {{ ucfirst($info) }}
@@ -83,7 +74,6 @@
                         <div class="invalid-feedback">{{ $message }}</div>
                         @enderror
                     </div>
-
                     <div class="col-6">
                         <label class="form-label">Tanggal Follow Up</label>
                         <input type="date"
@@ -94,35 +84,28 @@
                         <div class="invalid-feedback">{{ $message }}</div>
                         @enderror
                     </div>
-
                     <div class="col-6">
                         <label class="form-label">Status Registrasi</label>
                         <select name="status"
                             class="form-select bg-white @error('status') is-invalid @enderror"
                             required>
-
                             <option value="">-- Pilih Status --</option>
-
                             @foreach ($status as $s)
                                 <option value="{{ $s }}" {{ old('status') == $s ? 'selected' : '' }}>
                                     {{ ucfirst($s) }}
                                 </option>
                             @endforeach
-
                         </select>
                         @error('status')
                         <div class="invalid-feedback">{{ $message }}</div>
                         @enderror
                     </div>
-
                     <div class="col-6">
                         <label class="form-label">Jenis Market</label>
                         <select name="jenis_market"
                             class="form-select bg-white @error('jenis_market') is-invalid @enderror"
                             required>
-
                             <option value="">-- Pilih Informasi --</option>
-
                             @foreach ($jenis_market as $jenis)
                                 <option value="{{ $jenis }}" {{ old('jenis_market') == $jenis ? 'selected' : '' }}>
                                     {{ ucfirst($jenis) }}
@@ -133,8 +116,6 @@
                         <div class="invalid-feedback">{{ $message }}</div>
                         @enderror
                     </div>
-
-
                     <div class="col-6">
                         <label class="form-label">Keterangan</label>
                         <input type="text"
@@ -145,21 +126,16 @@
                         <div class="invalid-feedback">{{ $message }}</div>
                         @enderror
                     </div>
-
                 </div>
-
                 <div class="mt-4">
                     <button type="submit" class="btn btn-primary">
                         <i class="fas fa-save"></i> Simpan
                     </button>
-
                     <a href="{{ route('backend.leads.index') }}" class="btn btn-outline-light ms-2">
                         Kembali
                     </a>
                 </div>
-
             </form>
-
         </div>
     </div>
 </div>

@@ -49,7 +49,6 @@ class LeadsController extends Controller
     public function store(Request $request)
     {
         $validated = $request->validate([
-
             'tanggal_awal' => 'required|date',
             'hp' => 'required|digits_between:10,15|unique:leads,hp',            
             'informasi' => 'required',
@@ -59,18 +58,12 @@ class LeadsController extends Controller
             'followup' => 'nullable|max:10',
             'tanggal_followup' => 'nullable|date',
             'jenis_market' => 'nullable'
-
+        ],[
+        'hp.unique' => 'Nomer Hp Sudah Terdaftar',
         ]);
-
-
         $validated['user_id'] = Auth::user()->id;
-
-
         Leads::create($validated);
-
-
         return redirect()->route('backend.leads.index')->with('success', 'Data berhasil tersimpan'); 
-    
     }
 
     /**
@@ -115,7 +108,9 @@ class LeadsController extends Controller
         'followup' => 'nullable|max:10',
         'tanggal_followup' => 'nullable|date',
         'jenis_market' => 'required'
-    ]);
+    ],[
+        'hp.unique' => 'Nomer Hp Sudah Terdaftar',
+        ]);
 
     $validated['user_id'] = Auth::user()->id;
 
@@ -170,8 +165,16 @@ class LeadsController extends Controller
             ->with('error', 'Import gagal: ' . $e->getMessage());
     }
     }
+
     public function export()
-    {
-        return Excel::download(new LeadsExport, 'data-leads.xlsx');
-    }
+{
+    return Excel::download(
+        new LeadsExport,
+        'data-leads.xlsx',
+        \Maatwebsite\Excel\Excel::XLSX,
+        [
+            'Content-Type' => 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet',
+        ]
+    );
+}
 }

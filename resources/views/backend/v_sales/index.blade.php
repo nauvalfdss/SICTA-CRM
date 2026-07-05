@@ -14,7 +14,7 @@
                                 <thead>
                                     <tr>
                                         <th scope="col">No.</th>
-                                        <th scope="col">Bulan</th>
+                                        <th scope="col">Periode</th>
                                         <th scope="col">Sales_Person</th>
                                         <th scope="col">Tanggal Awal</th>
                                         <th scope="col">Tanggal Akhir</th>
